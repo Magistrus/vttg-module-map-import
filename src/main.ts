@@ -31,7 +31,6 @@ VTTModules.register(MODULE_ID, (api: VttgModuleApi) => {
     }
 
     openedModalId = api.modals.open({
-      moduleId: MODULE_ID,
       title: 'Импорт карты',
       component: markRaw(ImportModal),
       props: { api },
@@ -57,8 +56,8 @@ VTTModules.register(MODULE_ID, (api: VttgModuleApi) => {
     },
   });
 
+  // Кнопку и окно хост снимет сам, когда модуль выгрузится.
   api.extensions.register({
-    moduleId: MODULE_ID,
     slotName: 'toolbar:buttons',
     component: markRaw(toolbarEntry),
     order: TOOLBAR_ORDER,

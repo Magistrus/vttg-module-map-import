@@ -26,12 +26,11 @@
   const props = defineProps<{
     /** API модуля, выданное хостом */
     api: VttgModuleApi;
-    /** ID модуля (подставляет хост) */
-    moduleId?: string;
   }>();
 
   /**
-   * Ключ, под которым в БД мира лежат запомненные настройки импорта.
+   * Ключ, под которым в хранилище модуля в мире лежат запомненные настройки
+   * импорта.
    *
    * `v2` — с режимом «авто» для проёмов. Выбор, сохранённый прежней версией
    * под старым ключом, сознательно не подхватывается: там у всех порталов был
@@ -100,10 +99,7 @@
    */
   async function restorePreferences(): Promise<void> {
     try {
-      const stored = await props.api.settings.get(
-        props.moduleId ?? 'map-import',
-        SETTINGS_KEY,
-      );
+      const stored = await props.api.storage.get(SETTINGS_KEY);
 
       const parsed = storedPreferencesSchema.safeParse(stored);
 
@@ -277,7 +273,7 @@
       );
 
       // Запоминаем только вкус мастера; имя сцены, свет и тьма — свои у карты.
-      void props.api.settings.set(props.moduleId ?? 'map-import', SETTINGS_KEY, {
+      void props.api.storage.set(SETTINGS_KEY, {
         importObjectWalls: settings.value.importObjectWalls,
         importPortals: settings.value.importPortals,
         portalKind: settings.value.portalKind,
