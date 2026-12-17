@@ -157,8 +157,15 @@ export interface VttgAssetUploadResult {
   warning?: string;
 }
 
-/** Часть `ClientModuleAPI`, которой пользуется модуль. */
+/**
+ * Часть API модуля версии 2 (`apiVersion: 2` в module.json), которой
+ * пользуется модуль. id модуля в вызовы подставляет хост, а кнопку и окна
+ * модуля хост снимает сам при выгрузке.
+ */
 export interface VttgModuleApi {
+  /** ID модуля, которому выдан API */
+  readonly moduleId: string;
+
   /** Сцена: чтение и запись */
   scene: {
     /** Является ли текущий пользователь мастером */
@@ -189,15 +196,14 @@ export interface VttgModuleApi {
   modals: {
     /** Открывает окно; возвращает его ID */
     open: (options: {
-      moduleId: string;
       component: Component;
       title?: string;
       props?: Record<string, unknown>;
     }) => string;
-    /** Закрывает окно по ID */
+    /** Закрывает своё окно по ID */
     close: (modalId: string) => void;
     /** Закрывает все окна модуля */
-    closeAll: (moduleId: string) => void;
+    closeAll: () => void;
   };
 
   /** Тост-уведомления */
@@ -212,37 +218,27 @@ export interface VttgModuleApi {
     success: (title: string, description?: string) => void;
   };
 
-  /** Персистентные настройки модуля (хранятся в БД мира) */
-  settings: {
-    /** Читает значение настройки */
-    get: (moduleId: string, key: string) => Promise<unknown>;
-    /** Сохраняет значение настройки */
-    set: (moduleId: string, key: string, value: unknown) => Promise<void>;
+  /** Хранилище мастера «ключ → JSON» в мире; 🔒 `settings` */
+  storage: {
+    /** Читает значение */
+    get: (key: string) => Promise<unknown>;
+    /** Сохраняет значение */
+    set: (key: string, value: unknown) => Promise<void>;
   };
 
   /** UI-расширения (слоты хоста) */
   extensions: {
     /** Регистрирует компонент в слоте */
     register: (registration: {
-      moduleId: string;
       slotName: string;
       component: Component;
       order?: number;
       label?: string;
     }) => void;
     /** Снимает регистрацию компонента */
-    unregister: (moduleId: string, slotName: string) => void;
+    unregister: (slotName: string) => void;
   };
 
-  /** Хуки жизненного цикла клиента */
-  hooks: {
-    /** Подписка на событие; возвращает ID подписки */
-    on: (event: string, handler: (...args: unknown[]) => void) => number;
-    /** Одноразовая подписка */
-    once: (event: string, handler: (...args: unknown[]) => void) => number;
-    /** Отписка по ID */
-    off: (hookId: number) => void;
-  };
 }
 
 declare global {

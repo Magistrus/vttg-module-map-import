@@ -1,7 +1,7 @@
 {
   "id": "map-import",
   "name": "Импорт карт",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Импорт карты из редактора (Dungeondraft, Dungeon Alchemist, Arkenforge — формат Universal VTT): фон, размер клетки, стены, двери, окна и источники света одной сценой мира.",
   "icon": "tabler:map-plus",
   "author": "Magistrus",
@@ -9,7 +9,7 @@
   "download": "https://github.com/Magistrus/vttg-module-map-import/releases/latest/download/map-import.zip",
   "language": "ru",
   "compatibility": {
-    "minimum": "0.9.539"
+    "minimum": "1.0.49"
   },
   "permissions": [
     "scene-write",
@@ -18,6 +18,7 @@
     "notifications",
     "settings"
   ],
+  "apiVersion": 2,
   "client": {
     "entry": "client.js",
     "styles": ["styles.css"]
